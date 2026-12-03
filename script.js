@@ -27,7 +27,7 @@ const y = document.getElementById('year'); if (y) y.textContent = new Date().get
   const summary = more ? more.querySelector('summary') : null;
   const cards = Array.from(document.querySelectorAll('.project')).map(el => ({
     el,
-    text: (el.textContent || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+    text: ((el.textContent || '') + ' ' + (el.dataset.keywords || '')).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '')
   }));
   const defaultText = count.textContent;
 
