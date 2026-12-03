@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pilotage de saison — démonstration</title>
+<style>
+  :root{--cream:#FAF6F1;--paper:#FFFDFB;--ink:#1D1530;--violet:#2E1F52;--soft:#4A3670;--magenta:#C2408A;--lilac:#EFE6F3;--line:rgba(29,21,48,.12);--muted:#6B6178}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--cream);color:var(--ink);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;font-size:16px;line-height:1.5}
+  header{padding:22px clamp(18px,4vw,44px);border-bottom:1px solid var(--line);background:var(--paper);display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+  h1{font-family:Georgia,serif;font-weight:400;font-size:clamp(1.3rem,2.4vw,1.9rem);margin:0}
+  h1 span{color:var(--magenta);font-style:italic}
+  .tag{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;background:var(--lilac);color:var(--soft);padding:6px 12px;border-radius:999px}
+  main{max-width:1080px;margin:0 auto;padding:clamp(18px,4vw,40px)}
+  .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+  .kpi{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:18px}
+  .kpi small{display:block;font-size:.74rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+  .kpi strong{display:block;font-family:Georgia,serif;font-weight:400;font-size:clamp(1.5rem,3vw,2.1rem);margin-top:6px}
+  .kpi em{font-style:normal;font-size:.8rem;color:var(--muted)}
+  .tabs{display:flex;gap:8px;margin:26px 0 14px;flex-wrap:wrap}
+  .tabs button{border:1px solid var(--line);background:var(--paper);color:var(--soft);padding:10px 16px;border-radius:999px;cursor:pointer;font-size:.9rem}
+  .tabs button[aria-selected="true"]{background:var(--violet);border-color:var(--violet);color:#fff}
+  .panel{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:18px;overflow-x:auto}
+  table{width:100%;border-collapse:collapse;font-size:.92rem;min-width:620px}
+  th{text-align:left;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:600;padding:8px 10px;border-bottom:1px solid var(--line)}
+  td{padding:11px 10px;border-bottom:1px solid rgba(29,21,48,.07)}
+  tr:last-child td{border-bottom:0}
+  .pill{display:inline-block;padding:3px 9px;border-radius:999px;font-size:.74rem;letter-spacing:.04em}
+  .ok{background:#E7F2EA;color:#1F6B3A}
+  .warn{background:#FDF0DC;color:#8A5A12}
+  .bad{background:#FBE7EE;color:#9B1F53}
+  .bar{height:6px;background:var(--lilac);border-radius:999px;overflow:hidden;min-width:70px}
+  .bar i{display:block;height:100%;background:var(--magenta)}
+  .sim{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:center}
+  input[type=range]{width:100%;accent-color:var(--magenta)}
+  .sim-out{font-family:Georgia,serif;font-size:1.6rem}
+  .note{font-size:.84rem;color:var(--muted);margin-top:14px}
+  footer{max-width:1080px;margin:0 auto;padding:0 clamp(18px,4vw,40px) 40px;font-size:.82rem;color:var(--muted)}
+  @media(max-width:760px){.kpis{grid-template-columns:1fr 1fr}.sim{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>Pilotage de saison. <span>Switch PPC</span></h1>
+    <div style="font-size:.86rem;color:var(--muted)">Trois départs par semaine, 180 places, douze contrats hôteliers</div>
+  </div>
+  <span class="tag">Démonstration · données fictives</span>
+</header>
+
+<main>
+  <div class="kpis">
+    <div class="kpi"><small>Remplissage</small><strong id="k-remplissage">—</strong><em id="k-sieges">—</em></div>
+    <div class="kpi"><small>Chiffre d'affaires</small><strong id="k-ca">—</strong><em>sur la saison affichée</em></div>
+    <div class="kpi"><small>Marge moyenne</small><strong id="k-marge">—</strong><em>objectif 13 %</em></div>
+    <div class="kpi"><small>À arbitrer</small><strong id="k-arbitrer">—</strong><em>départs sous 9 % de marge</em></div>
+  </div>
+
+  <div class="tabs" role="tablist">
+    <button role="tab" aria-selected="true" data-p="departs">Départs</button>
+    <button role="tab" aria-selected="false" data-p="contrats">Contrats hôteliers</button>
+    <button role="tab" aria-selected="false" data-p="simulateur">Simulateur de prix</button>
+  </div>
+
+  <section class="panel" id="p-departs" role="tabpanel">
+    <table>
+      <thead><tr><th>Départ</th><th>Destination</th><th>Vendus</th><th>Remplissage</th><th>Marge</th><th>Action</th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+    <p class="note">Le pace est comparé à la même date l'an dernier. Sous 9 % de marge, le départ passe en arbitrage : push fidèles, action ADV à J-3, ou release d'allotement.</p>
+  </section>
+
+  <section class="panel" id="p-contrats" role="tabpanel" hidden>
+    <table>
+      <thead><tr><th>Hôtel</th><th>Type</th><th>Places</th><th>Date de release</th><th>Statut</th></tr></thead>
+      <tbody id="contrats"></tbody>
+    </table>
+    <p class="note">Douze contrats en ferme ou en allotement. La date de release est la dernière limite pour libérer les places non vendues sans pénalité.</p>
+  </section>
+
+  <section class="panel" id="p-simulateur" role="tabpanel" hidden>
+    <div class="sim">
+      <div>
+        <label for="prix">Prix moyen par place : <b id="prix-val">780 €</b></label>
+        <input type="range" id="prix" min="620" max="980" step="10" value="780">
+        <p class="note">Le simulateur recalcule le chiffre d'affaires et la marge sur les places déjà vendues, à coût constant.</p>
+      </div>
+      <div>
+        <div class="sim-out" id="sim-ca">—</div>
+        <div style="font-size:.86rem;color:var(--muted)">chiffre d'affaires</div>
+        <div class="sim-out" id="sim-marge" style="margin-top:10px">—</div>
+        <div style="font-size:.86rem;color:var(--muted)">marge dégagée</div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>Démonstration reconstituée à partir de volumes réels, avec des données de démonstration. Aucune donnée client.</footer>
+
+<script>
+const departs = [
+  {date:"12 juil.", dest:"Hurghada", vendus:142, marge:13.1, cout:612},
+  {date:"19 juil.", dest:"Hurghada", vendus:118, marge:11.8, cout:640},
+  {date:"26 juil.", dest:"Antalya", vendus:96, marge:8.4, cout:705},
+  {date:"02 août", dest:"Antalya", vendus:74, marge:6.2, cout:742},
+  {date:"09 août", dest:"Marsa Alam", vendus:151, marge:14.0, cout:598},
+  {date:"16 août", dest:"Antalya", vendus:88, marge:7.9, cout:718}
+];
+const capacite = 180;
+const contrats = [
+  {hotel:"Hurghada Beach Resort", type:"Ferme", places:180, release:"—", statut:"ok"},
+  {hotel:"Sunrise Hurghada", type:"Allotement", places:90, release:"28 juin", statut:"ok"},
+  {hotel:"Antalya Garden", type:"Allotement", places:120, release:"5 juil.", statut:"warn"},
+  {hotel:"Antalya Marina", type:"Allotement", places:80, release:"12 juil.", statut:"bad"}
+];
+const eur = n => new Intl.NumberFormat('fr-FR',{maximumFractionDigits:0}).format(n) + ' €';
+
+function render(){
+  const tbody = document.getElementById('rows');
+  tbody.innerHTML = departs.map(d=>{
+    const rempl = Math.round(d.vendus/capacite*100);
+    const cls = d.marge>=12?'ok':(d.marge>=9?'warn':'bad');
+    const action = d.marge>=12?'Pousser la vente':(d.marge>=9?'Surveiller':'Arbitrer');
+    return '<tr><td>'+d.date+'</td><td>'+d.dest+'</td><td>'+d.vendus+' / '+capacite+'</td>'+
+      '<td><div style="display:flex;gap:8px;align-items:center"><div class="bar"><i style="width:'+rempl+'%"></i></div>'+rempl+' %</div></td>'+
+      '<td>'+d.marge.toFixed(1).replace('.',',')+' %</td>'+
+      '<td><span class="pill '+cls+'">'+action+'</span></td></tr>';
+  }).join('');
+
+  document.getElementById('contrats').innerHTML = contrats.map(c=>{
+    const label = c.statut==='ok'?'Fermé':(c.statut==='warn'?'À décider':'À libérer');
+    return '<tr><td>'+c.hotel+'</td><td>'+c.type+'</td><td>'+c.places+'</td><td>'+c.release+'</td>'+
+      '<td><span class="pill '+c.statut+'">'+label+'</span></td></tr>';
+  }).join('');
+
+  const vendus = departs.reduce((s,d)=>s+d.vendus,0);
+  const places = departs.length*capacite;
+  const ca = departs.reduce((s,d)=>s+d.vendus*d.cout/(1-d.marge/100),0);
+  const margeMoy = departs.reduce((s,d)=>s+d.marge*d.vendus,0)/vendus;
+
+  document.getElementById('k-remplissage').textContent = Math.round(vendus/places*100)+' %';
+  document.getElementById('k-sieges').textContent = (places-vendus)+' places restantes';
+  document.getElementById('k-ca').textContent = eur(ca);
+  document.getElementById('k-marge').textContent = margeMoy.toFixed(1).replace('.',',')+' %';
+  document.getElementById('k-arbitrer').textContent = departs.filter(d=>d.marge<9).length;
+  updateSim();
+}
+
+function updateSim(){
+  const prix = +document.getElementById('prix').value;
+  document.getElementById('prix-val').textContent = prix+' €';
+  const vendus = departs.reduce((s,d)=>s+d.vendus,0);
+  document.getElementById('sim-ca').textContent = eur(prix*vendus);
+  const cout = departs.reduce((s,d)=>s+d.vendus*d.cout,0);
+  document.getElementById('sim-marge').textContent = eur(prix*vendus-cout);
+}
+
+document.querySelectorAll('.tabs button').forEach(b=>{
+  b.addEventListener('click',()=>{
+    document.querySelectorAll('.tabs button').forEach(x=>x.setAttribute('aria-selected','false'));
+    b.setAttribute('aria-selected','true');
+    ['departs','contrats','simulateur'].forEach(p=>{
+      document.getElementById('p-'+p).hidden = (p!==b.dataset.p);
+    });
+  });
+});
+document.getElementById('prix').addEventListener('input',updateSim);
+render();
+</script>
+</body>
+</html>
