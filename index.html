@@ -141,7 +141,7 @@
           <span class="tag">Data · Pilotage quotidien</span>
         </div>
         <h3>Daily quanti — le tableau de bord du directeur d'agence</h3>
-        <p>Un tableur tenu chaque jour, un export déposé vers le SI, et un modèle Power BI qui se rafraîchit seul. Le directeur d'agence ouvre son quanti du matin sans qu'aucun chiffre soit recopié, et le comité de direction travaille sur la même donnée que le terrain.</p>
+        <p>Jamel attend son tableau de bord du lundi pour briefer les chefs d'agence ; Éric, lui, l'ouvre sur son téléphone et rafraîchit. Chez eux, les chiffres ne bougeaient pas : l'export n'était pas programmé. La solution tient en trois requêtes M dans Power Query — chercher le dernier export du SI, le nettoyer et typer les colonnes, refuser de servir une donnée périmée. Power BI actualise à 6 h 15, le directeur lit la veille à 7 h.</p>
         <div class="flow" aria-hidden="true">
           <div class="flow-step"><b>Excel</b><span>saisie à plat</span></div>
           <div class="flow-arrow">→</div>
@@ -151,9 +151,12 @@
           <div class="flow-arrow">→</div>
           <div class="flow-step"><b>Directeur</b><span>daily à 7 h</span></div>
         </div>
-        <div class="result"><span>Ce que ça change</span> Le matin sert à arbitrer, plus à reconstituer la veille. Aujourd'hui, le même montage se refait en deux fois moins d'étapes : Power Automate et Copilot prennent la saisie et le nettoyage, l'humain garde le contrôle.</div>
+        <div class="result"><span>Ce que ça change</span> Le matin sert à arbitrer, plus à reconstituer la veille. Et si l'export manque, le rapport affiche une erreur au lieu d'un tableau périmé qui a l'air juste.</div>
         <div class="project-foot">
-          <span class="stack">Excel · Export SI · Power BI · Power Automate</span>
+          <span class="stack">Excel · Power Query (M) · SI · Power BI</span>
+          <span class="foot-links">
+            <a class="arrow" href="https://github.com/Fahima94/portfolio/tree/main/daily-quanti" target="_blank" rel="noopener" aria-label="Voir les requêtes M sur GitHub">↗</a>
+          </span>
         </div>
       </article>
       <article class="project reveal">
