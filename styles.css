@@ -168,6 +168,22 @@ em{font-style:italic;color:var(--magenta)}
 .cert-panel li:last-child{border-bottom:0}
 .cert-panel li span{color:var(--violet);font-weight:600;min-width:70px;font-size:.8rem}
 
+
+/* employeurs */
+.employers{max-width:var(--max);margin:0 auto;padding:0 clamp(20px,4vw,48px) clamp(36px,5vw,64px)}
+.emp-band{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:clamp(26px,4vw,40px) 0}
+.emp-band .eyebrow{margin-bottom:22px}
+.emp-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(14px,2.4vw,28px);align-items:start}
+.emp{display:flex;flex-direction:column;gap:10px;min-width:0}
+.emp-logo{height:26px;display:flex;align-items:center}
+.emp-logo img{height:100%;width:auto;max-width:100%;object-fit:contain;filter:grayscale(1);opacity:.58;transition:filter .25s,opacity .25s}
+.emp:hover .emp-logo img{filter:none;opacity:1}
+.emp-logo .word{font-family:Fraunces,Georgia,serif;font-size:1.05rem;letter-spacing:.02em;color:var(--violet);opacity:.72;line-height:1.1}
+.emp:hover .emp-logo .word{opacity:1}
+.emp small{font-size:.74rem;color:var(--muted);line-height:1.4}
+@media (max-width:900px){.emp-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:520px){.emp-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.emp-logo{height:22px}}
+
 /* contact */
 .contact{max-width:var(--max);margin:0 auto clamp(40px,6vw,80px);padding:0 clamp(20px,4vw,48px)}
 .contact-inner{background:linear-gradient(150deg,#3A2760,#1E1435 70%);color:#fff;border-radius:34px;
