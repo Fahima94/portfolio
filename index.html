@@ -204,10 +204,11 @@
 
     <div class="search-block reveal">
       <label for="project-search">Chercher dans les projets</label>
-      <div class="search-field">
+      <form class="search-field" id="search-form" role="search">
         <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"></circle><path d="m20.5 20.5-4.9-4.9"></path></svg>
         <input id="project-search" type="search" placeholder="Excel, RGPD, collectivité, WhatsApp…" autocomplete="off" inputmode="search" aria-label="Rechercher un mot-clé dans les projets">
-      </div>
+        <button class="search-btn" type="submit">Rechercher</button>
+      </form>
       <p class="search-count" id="search-count" aria-live="polite">Huit projets, filtrables par outil, secteur ou mot-clé.</p>
     </div>
 
