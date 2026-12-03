@@ -177,7 +177,7 @@ em{font-style:italic;color:var(--magenta)}
 .emp{display:flex;flex-direction:column;gap:10px;min-width:0}
 .emp-logo{height:34px;display:flex;align-items:flex-end}
 .emp-logo img{height:26px;width:auto;max-width:100%;object-fit:contain;filter:grayscale(1);opacity:.58;transition:filter .25s,opacity .25s}
-.emp-logo.tall img{height:34px}
+.emp-logo.tall img{height:30px;filter:none;opacity:.85}
 .emp:hover .emp-logo img{filter:none;opacity:1}
 .emp-logo .word{font-family:Fraunces,Georgia,serif;font-size:1.05rem;letter-spacing:.02em;color:var(--violet);opacity:.72;line-height:1.1}
 .emp:hover .emp-logo .word{opacity:1}
