@@ -257,7 +257,7 @@ em{font-style:italic;color:var(--magenta)}
 
 
 /* vidéos */
-.videos{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+.videos{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:26px}
 .video-card{display:flex;gap:18px;background:#fff;border:1px solid rgba(46,31,82,.1);border-radius:var(--radius);padding:16px;margin:0}
 .video-card video{width:148px;flex:0 0 148px;border-radius:12px;aspect-ratio:9/16;object-fit:cover;background:#2E1F52;display:block}
 .video-cap b{display:block;font-family:Fraunces,Georgia,serif;font-size:1.16rem;font-weight:400;color:var(--violet);margin-bottom:8px;line-height:1.2}
