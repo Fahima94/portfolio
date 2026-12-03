@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Younes & Myriam — réponse</title>
+<style>
+  :root{--cream:#FAF6F1;--green:#1F3D34;--gold:#A98545;--muted:#6B6152;--line:#DCD3C4}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--cream);color:var(--green);font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.5}
+  .wrap{max-width:520px;margin:0 auto;padding:28px 22px 48px}
+  .card{border:1px solid var(--gold);padding:26px 20px}
+  .eyebrow{font-size:11px;letter-spacing:.22em;color:var(--gold);text-transform:uppercase;text-align:center;margin:0 0 14px}
+  h1{font-family:Georgia,"Times New Roman",serif;font-weight:400;font-size:38px;text-align:center;margin:0 0 6px;line-height:1.1}
+  .amp{display:block;color:var(--gold);font-size:20px;margin:2px 0}
+  .date{text-align:center;color:var(--muted);font-size:14px;margin:10px 0 0}
+  hr{border:0;border-top:1px solid var(--line);margin:24px 0}
+  label{display:block;font-size:13px;letter-spacing:.04em;margin:16px 0 6px;color:var(--green)}
+  input[type=text],input[type=number],select,textarea{width:100%;padding:12px;border:1px solid var(--line);background:#fff;font-size:16px;color:var(--green);border-radius:2px;font-family:inherit}
+  .row{display:flex;gap:14px}.row>div{flex:1}
+  .choice{display:flex;gap:10px;margin-top:6px;flex-wrap:wrap}
+  .choice label{display:flex;align-items:center;gap:8px;border:1px solid var(--line);background:#fff;padding:10px 14px;margin:0;font-size:15px;border-radius:2px;flex:1;justify-content:center}
+  .choice input{accent-color:#1F3D34}
+  .checks{display:flex;gap:18px;margin-top:6px;flex-wrap:wrap}
+  .checks label{display:flex;align-items:center;gap:8px;margin:0;font-size:15px}
+  button{width:100%;margin-top:26px;padding:15px;border:0;background:var(--green);color:var(--cream);font-size:16px;letter-spacing:.06em;text-transform:uppercase;cursor:pointer;border-radius:2px;font-family:inherit}
+  button:active{opacity:.85}
+  .alt{display:block;text-align:center;margin-top:14px;font-size:14px;color:var(--muted);text-decoration:underline}
+  .note{font-size:12.5px;color:var(--muted);text-align:center;margin-top:18px}
+  .hide{display:none}
+  #out{background:#fff;border:1px solid var(--line);padding:14px;font-size:14px;white-space:pre-wrap;margin-top:18px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="card">
+    <p class="eyebrow">Mariage</p>
+    <h1>Younes<span class="amp">&amp;</span>Myriam</h1>
+    <p class="date">Vendredi 16 avril 2027</p>
+    <hr>
+    <p style="text-align:center;font-size:15px;margin:0 0 4px">Merci de confirmer votre présence</p>
+    <form id="f">
+      <label for="nom">Votre nom et votre foyer</label>
+      <input type="text" id="nom" name="nom" placeholder="Ex. Famille Martin" required autocomplete="name">
+
+      <label>Présence</label>
+      <div class="choice">
+        <label><input type="radio" name="pres" value="oui" checked> Nous venons</label>
+        <label><input type="radio" name="pres" value="non"> Nous ne pouvons pas</label>
+      </div>
+
+      <div id="suite">
+        <label>Cérémonies</label>
+        <div class="checks">
+          <label><input type="checkbox" id="fatiha" checked> La fatiha</label>
+          <label><input type="checkbox" id="repas" checked> Le repas</label>
+        </div>
+        <div class="row">
+          <div>
+            <label for="ad">Adultes</label>
+            <input type="number" id="ad" min="0" max="12" value="2">
+          </div>
+          <div>
+            <label for="en">Enfants</label>
+            <input type="number" id="en" min="0" max="12" value="0">
+          </div>
+        </div>
+        <label for="all">Allergies, régime, ou un mot pour les mariés</label>
+        <textarea id="all" rows="2" placeholder="Facultatif"></textarea>
+      </div>
+
+      <button type="submit">Envoyer la réponse</button>
+      <a class="alt" id="wa" href="#">Ou envoyer par WhatsApp</a>
+    </form>
+    <div id="out" class="hide"></div>
+    <p class="note">Votre réponse part par SMS au 06 59 46 68 36.<br>Elle s'ouvre dans votre messagerie, il suffit d'appuyer sur envoyer.</p>
+  </div>
+</div>
+<script>
+  var TEL = "+33659466836", NUM = "33659466836";
+  var f = document.getElementById("f"), suite = document.getElementById("suite"),
+      out = document.getElementById("out"), wa = document.getElementById("wa");
+
+  function message(){
+    var nom = document.getElementById("nom").value.trim() || "Invité";
+    var pres = f.querySelector('input[name="pres"]:checked').value;
+    var t = "RSVP mariage Younes & Myriam (16 avril 2027)\n" + nom + "\n";
+    if(pres === "non"){ return t + "Présence : non"; }
+    var cer = [];
+    if(document.getElementById("fatiha").checked) cer.push("fatiha");
+    if(document.getElementById("repas").checked) cer.push("repas");
+    t += "Présence : oui\nCérémonies : " + (cer.length ? cer.join(" + ") : "aucune") + "\n";
+    t += "Adultes : " + document.getElementById("ad").value + " · Enfants : " + document.getElementById("en").value;
+    var a = document.getElementById("all").value.trim();
+    if(a) t += "\n" + a;
+    return t;
+  }
+
+  f.addEventListener("change", function(){
+    var pres = f.querySelector('input[name="pres"]:checked').value;
+    suite.style.display = (pres === "non") ? "none" : "block";
+  });
+
+  function refresh(){
+    wa.href = "https://wa.me/" + NUM + "?text=" + encodeURIComponent(message());
+  }
+  f.addEventListener("input", refresh);
+  refresh();
+
+  f.addEventListener("submit", function(e){
+    e.preventDefault();
+    var m = message();
+    refresh();
+    try{ window.location.href = "sms:" + TEL + "?&body=" + encodeURIComponent(m); }catch(err){}
+    out.className = "";
+    out.textContent = "Votre message est prêt :\n\n" + m + "\n\nS'il ne s'est pas ouvert, utilisez le lien WhatsApp ci-dessus, ou copiez ce texte par SMS au 06 59 46 68 36.";
+  });
+</script>
+</body>
+</html>
