@@ -247,6 +247,14 @@ em{font-style:italic;color:var(--magenta)}
 .conf-note{font-size:11px;color:#8a8398;margin:0 0 2px;line-height:1.4}
 @media (max-width:620px){.conf-visual{grid-template-columns:1fr}}
 
+
+/* daily quanti — chaîne de production */
+.flow{display:flex;align-items:stretch;gap:5px;margin:14px 0 10px;flex-wrap:wrap}
+.flow-step{flex:1 1 0;min-width:64px;border:1px solid rgba(46,31,82,.12);border-radius:10px;background:#fff;padding:7px 5px;text-align:center}
+.flow-step b{display:block;font-size:10.5px;color:#2E1F52;font-weight:600}
+.flow-step span{display:block;font-size:9px;color:#8a8398;margin-top:2px;line-height:1.25}
+.flow-arrow{align-self:center;color:#C2408A;font-size:12px;font-weight:600}
+
 @media (prefers-reduced-motion:reduce){
   *{animation:none!important;transition:none!important}
   .reveal{opacity:1;transform:none}
