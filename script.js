@@ -57,4 +57,12 @@ const y = document.getElementById('year'); if (y) y.textContent = new Date().get
 
   input.addEventListener('input', apply);
   input.addEventListener('search', apply);
+
+  const form = document.getElementById('search-form');
+  if (form) form.addEventListener('submit', (event) => {
+    event.preventDefault();
+    apply();
+    const first = Array.from(document.querySelectorAll('.project')).find(el => !el.hidden);
+    if (first) first.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  });
 })();
