@@ -25,6 +25,8 @@ a{color:inherit}
 
 h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:400;letter-spacing:-.02em;line-height:1.02;margin:0}
 h1{font-size:clamp(2.9rem,7.4vw,6.2rem)}
+.hero-title{font-family:Fraunces,Georgia,serif;font-weight:400;letter-spacing:-.02em;line-height:1.02;margin:0;font-size:clamp(2.9rem,7.4vw,6.2rem)}
+.hero-id{font-family:Inter,system-ui,sans-serif;font-size:clamp(.95rem,1.3vw,1.08rem);font-weight:600;letter-spacing:0;line-height:1.35;color:var(--violet);margin:0 0 14px}
 h2{font-size:clamp(2rem,4.4vw,3.6rem)}
 h3{font-size:1.32rem;line-height:1.2;letter-spacing:-.01em}
 em{font-style:italic;color:var(--magenta)}
